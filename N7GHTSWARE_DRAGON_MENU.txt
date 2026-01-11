@@ -1,0 +1,88 @@
+-- N7GHTSWARE 🐉 (NEON RED EXECUTOR)
+-- Estilo: Neón Rojo, Redondeado, Movible, Botones Circulares
+
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local UserInputService = game:GetService("UserInputService")
+local player = Players.LocalPlayer
+
+-- Eliminar versiones anteriores
+if CoreGui:FindFirstChild("N7GHTSWARE_DRAGON") then CoreGui.N7GHTSWARE_DRAGON:Destroy() end
+
+-- GUI Principal
+local ScreenGui = Instance.new("ScreenGui", CoreGui)
+ScreenGui.Name = "N7GHTSWARE_DRAGON"
+ScreenGui.ResetOnSpawn = false
+
+local function MakeDraggable(frame)
+    local dragging, dragInput, dragStart, startPos
+    frame.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = true; dragStart = input.Position; startPos = frame.Position
+        end
+    end)
+    UserInputService.InputChanged:Connect(function(input)
+        if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+            local delta = input.Position - dragStart
+            frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+    UserInputService.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = false end
+    end)
+end
+
+local MainFrame = Instance.new("Frame", ScreenGui)
+MainFrame.Size = UDim2.new(0, 300, 0, 400); MainFrame.Position = UDim2.new(0.5, -150, 0.5, -200); MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10); MainFrame.BorderSizePixel = 0; MainFrame.Active = true
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 15)
+local Stroke = Instance.new("UIStroke", MainFrame); Stroke.Color = Color3.fromRGB(255, 0, 0); Stroke.Thickness = 3
+MakeDraggable(MainFrame)
+
+local Title = Instance.new("TextLabel", MainFrame)
+Title.Size = UDim2.new(1, 0, 0, 60); Title.Position = UDim2.new(0, 0, 0, 10); Title.BackgroundTransparency = 1; Title.Text = "N7GHTSWARE 🐉"; Title.TextColor3 = Color3.fromRGB(255, 0, 0); Title.TextSize = 24; Title.Font = Enum.Font.GothamBold
+
+local CloseBtn = Instance.new("TextButton", MainFrame)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30); CloseBtn.Position = UDim2.new(1, -40, 0, 10); CloseBtn.BackgroundColor3 = Color3.fromRGB(30, 0, 0); CloseBtn.Text = "X"; CloseBtn.TextColor3 = Color3.fromRGB(255, 0, 0); CloseBtn.Font = Enum.Font.GothamBold; CloseBtn.TextSize = 18
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(1, 0)
+Instance.new("UIStroke", CloseBtn).Color = Color3.fromRGB(255, 0, 0)
+CloseBtn.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
+
+local Container = Instance.new("Frame", MainFrame)
+Container.Size = UDim2.new(1, -40, 1, -100); Container.Position = UDim2.new(0, 20, 0, 80); Container.BackgroundTransparency = 1
+local Layout = Instance.new("UIListLayout", Container); Layout.Padding = UDim.new(0, 15); Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+local function CreateBtn(text, callback)
+    local btn = Instance.new("TextButton", Container)
+    btn.Size = UDim2.new(1, 0, 0, 50); btn.BackgroundColor3 = Color3.fromRGB(20, 0, 0); btn.Text = text; btn.TextColor3 = Color3.fromRGB(255, 255, 255); btn.Font = Enum.Font.GothamBold; btn.TextSize = 14
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 25)
+    local s = Instance.new("UIStroke", btn); s.Color = Color3.fromRGB(255, 0, 0); s.Thickness = 2
+    
+    btn.MouseEnter:Connect(function() s.Color = Color3.fromRGB(255, 100, 100); btn.BackgroundColor3 = Color3.fromRGB(40, 0, 0) end)
+    btn.MouseLeave:Connect(function() s.Color = Color3.fromRGB(255, 0, 0); btn.BackgroundColor3 = Color3.fromRGB(20, 0, 0) end)
+    btn.MouseButton1Click:Connect(callback)
+end
+
+-- OPCIÓN 1: FPS KILLERS
+CreateBtn("FPS KILLERS ETC.", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Dxvz7dt/NewN7ghts/refs/heads/main/Update-Fps%20killers"))()
+end)
+
+-- OPCIÓN 2: TP+BLOCK SERVER PRIVATE
+CreateBtn("TP+BLOCK SERVER PRIVATE", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Dxvz7dt/N7ghtsHubVip/refs/heads/main/Tp%2BBlockVip"))()
+end)
+
+-- OPCIÓN 3: GUÍA COMPLETA
+CreateBtn("GUÍA COMPLETA", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Dxvz7dt/N7GHTSWAR34-/refs/heads/main/ScriptFour"))()
+-- OPCIÓN 4: DISCORD
+CreateBtn("DISCORD 💬", function()
+    setclipboard("https://discord.gg/Q3guKmRWr")
+    -- Notificación visual simple
+    local oldText = "DISCORD 💬"
+    local btn = Container:FindFirstChildWhichIsA("TextButton") -- Simplificado para el ejemplo
+    -- En un script real buscaríamos el botón específico, aquí lo haremos genérico por brevedad
+    print("Enlace de Discord copiado al portapapeles")
+end)
+
+print("N7GHTSWARE 🐉 Cargado correctamente")
